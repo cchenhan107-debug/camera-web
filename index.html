@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>相机测试</title>
+</head>
+<body>
+<script>
+navigator.mediaDevices.getUserMedia({video:true})
+.then(s=>{
+  const v=document.createElement('video');
+  v.srcObject=s;
+  v.autoplay=true;
+  document.body.appendChild(v);
+})
+.catch(e=>alert("无法调用摄像头:"+e))
+</script>
+</body>
+</html>
